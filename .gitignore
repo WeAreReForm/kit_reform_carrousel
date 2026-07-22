@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# HTML intermédiaires du moteur (jamais conservés)
+*.html
+
+# Config locale Claude Code (par machine, pas versionnée)
+.claude/settings.local.json

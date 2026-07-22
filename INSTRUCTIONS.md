@@ -6,7 +6,7 @@ Le moteur encode toute la mise en forme : on ne décrit que le **contenu**.
 
 ---
 
-## Pour Cowork — consigne de dossier
+## Pour Claude Code — consigne de dossier
 
 ### A. Générer le carrousel
 
@@ -18,34 +18,23 @@ Notion ou un texte collé) :
 2. **Découpe le propos** en slides en suivant la grammaire ci-dessous
    (couverture → intro → développement → résumé → clôture). Vise 7 à 10 slides.
    Préserve le ton et les formules du post ; ne réécris pas inutilement.
-3. **Copie `exemple_vieilles_casseroles.py`** sous un nouveau nom
-   (ex. `carrousel_<sujet>.py`) et remplace le contenu du dict `DECK`
-   sans changer la structure. Mets à jour `theme_meta`, `out`, et les `tag`.
-4. **Lance le script** : `python3 carrousel_<sujet>.py`.
-   Le PDF apparaît dans ce dossier.
-5. **Rends le PDF.** Ne modifie jamais `carrousel_engine.py` ni les fichiers logo.
+3. **Crée le script daté dans `publies/AAAA/MM/`.** Copie la structure de
+   `exemple_vieilles_casseroles.py` sous le nom `AAAA-MM-JJ_sujet-en-kebab-case.py`
+   (date du jour, sans accents). Remplace le dict `DECK` sans changer la structure ;
+   mets à jour `theme_meta`, les `tag`, et `out` (même nom daté, en `.pdf`). Ajoute
+   le **bootstrap de chemin** (3 niveaux au-dessus = racine du repo) pour retrouver
+   `carrousel_engine.py`.
+4. **Lance le script** via Bash : `python3 publies/AAAA/MM/AAAA-MM-JJ_sujet.py`.
+   Le PDF apparaît dans `publies/AAAA/MM/`.
+5. **Nettoie et livre le PDF.** Supprime le `.html` intermédiaire. Annonce le
+   chemin du PDF. Ne modifie jamais `carrousel_engine.py` ni les fichiers logo.
 
-### B. Publier sur LinkedIn (uniquement si on te le demande)
+### B. Publication — hors process
 
-La publication est **assistée**, jamais autonome. Enchaîne ainsi :
-
-6. **Demande le texte d'introduction du jour — et attends-le.**
-   Ce texte est **toujours écrit par l'humain** : il dépend de l'humeur du jour.
-   **Ne le rédige jamais toi-même, n'en propose pas de version, ne le complète pas.**
-   Pose simplement la question (ex. « Quel texte d'intro pour aujourd'hui ? ») et
-   patiente jusqu'à ce que l'humain te le donne.
-7. **Prépare le post dans le navigateur (Chrome).** Ouvre LinkedIn dans la
-   session déjà connectée de l'humain, démarre un post de type **« document »**,
-   téléverse le PDF du carrousel, puis colle **exactement** le texte d'intro fourni.
-8. **Arrête-toi là.** **Ne clique jamais sur « Publier ».** Préviens l'humain que
-   tout est prêt, et laisse-le **relire et publier lui-même**.
-
-Règles de sécurité, non négociables :
-- Ne saisis **aucun mot de passe** ; l'humain reste connecté de lui-même.
-- N'utilise **pas** l'API LinkedIn pour ce flux (la publication de carrousels PDF
-  sur profil personnel y est restreinte / non fiable) — passe par le navigateur.
-- Réserve ce flux à un usage **ponctuel** (quelques posts/semaine). L'interface
-  LinkedIn change parfois : si une étape échoue, décris le blocage plutôt que de forcer.
+La **publication sur LinkedIn est manuelle et reste entièrement à l'humain.**
+Claude Code **ne publie pas, ne prépare pas le post, n'ouvre pas le navigateur,
+ne touche pas à LinkedIn.** Le rôle de Claude Code s'arrête au PDF généré, nommé et
+rangé. L'humain récupère le PDF et publie lui-même, quand et comme il le souhaite.
 
 ---
 
@@ -118,6 +107,24 @@ Puis, pour générer un carrousel :
 ```bash
 python3 exemple_vieilles_casseroles.py
 ```
+
+---
+
+## Bootstrap de chemin (scripts dans publies/)
+
+Tout script archivé dans `publies/AAAA/MM/` doit inclure ce bloc en tête :
+
+```python
+import os, sys
+_REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+
+from carrousel_engine import render
+```
+
+Utiliser `render(DECK, keep_html=True)` pour éviter l'erreur `os.remove` sur
+dossier monté. Supprimer ensuite le `.html` manuellement (ou via Bash).
 
 ---
 
